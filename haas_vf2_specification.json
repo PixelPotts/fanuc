@@ -1,0 +1,666 @@
+{
+  "machine_model": "HAAS VF-2",
+  "machine_type": "3-Axis Vertical Machining Center",
+  "work_envelope": {
+    "x_travel": {
+      "min": -406,
+      "max": 406,
+      "units": "mm"
+    },
+    "y_travel": {
+      "min": -762,
+      "max": 762,
+      "units": "mm"
+    },
+    "z_travel": {
+      "min": 150,
+      "max": 660,
+      "units": "mm"
+    }
+  },
+  "spindle_specifications": {
+    "max_speed": 8100,
+    "max_torque": 250,
+    "tool_holder": "CAT40",
+    "units": "RPM, Nm"
+  },
+  "components": {
+    "base": {
+      "name": "Machine Base",
+      "type": "structural",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 0
+      },
+      "travel_limits": null,
+      "max_velocity": null,
+      "visible": true,
+      "parent": null,
+      "children": [
+        "column",
+        "table"
+      ],
+      "rules": [
+        {
+          "rule_id": "BASE_001",
+          "description": "Base must remain stationary",
+          "constraint_type": "position",
+          "min_value": 0,
+          "max_value": 0,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "BASE_002",
+          "description": "Base supports maximum 5000kg load",
+          "constraint_type": "safety",
+          "min_value": 0,
+          "max_value": 5000,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "BASE_003",
+          "description": "Base temperature must stay below 40\u00b0C",
+          "constraint_type": "safety",
+          "min_value": -20,
+          "max_value": 40,
+          "dependent_components": null
+        }
+      ]
+    },
+    "column": {
+      "name": "Machine Column",
+      "type": "structural",
+      "position": {
+        "x": 0,
+        "y": -600,
+        "z": 800
+      },
+      "rotation": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 0
+      },
+      "travel_limits": null,
+      "max_velocity": null,
+      "visible": true,
+      "parent": "base",
+      "children": [
+        "z_axis_carriage"
+      ],
+      "rules": [
+        {
+          "rule_id": "COL_001",
+          "description": "Column must remain vertical",
+          "constraint_type": "position",
+          "min_value": 0,
+          "max_value": 0,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "COL_002",
+          "description": "Column rigidity must support 2000kg",
+          "constraint_type": "safety",
+          "min_value": 0,
+          "max_value": 2000,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "COL_003",
+          "description": "Column vibration must stay below 5\u03bcm",
+          "constraint_type": "safety",
+          "min_value": 0,
+          "max_value": 5,
+          "dependent_components": null
+        }
+      ]
+    },
+    "table": {
+      "name": "Worktable (Y-Axis)",
+      "type": "movable",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 150
+      },
+      "rotation": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 0
+      },
+      "travel_limits": {
+        "x_min": -254,
+        "x_max": 254,
+        "y_min": -762,
+        "y_max": 762,
+        "z_min": 150,
+        "z_max": 150
+      },
+      "max_velocity": {
+        "x": 0,
+        "y": 762,
+        "z": 0
+      },
+      "visible": true,
+      "parent": "base",
+      "children": [
+        "workpiece",
+        "vise"
+      ],
+      "rules": [
+        {
+          "rule_id": "TBL_001",
+          "description": "Y-axis travel limited to \u00b1762mm (\u00b130in)",
+          "constraint_type": "position",
+          "min_value": -762,
+          "max_value": 762,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "TBL_002",
+          "description": "Y-axis velocity limited to 762mm/min",
+          "constraint_type": "velocity",
+          "min_value": 0,
+          "max_value": 762,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "TBL_003",
+          "description": "Table load capacity 680kg (1500lbs)",
+          "constraint_type": "safety",
+          "min_value": 0,
+          "max_value": 680,
+          "dependent_components": null
+        }
+      ]
+    },
+    "z_axis_carriage": {
+      "name": "Z-Axis Carriage",
+      "type": "movable",
+      "position": {
+        "x": 0,
+        "y": -500,
+        "z": 800
+      },
+      "rotation": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 0
+      },
+      "travel_limits": {
+        "x_min": 0,
+        "x_max": 0,
+        "y_min": -500,
+        "y_max": -500,
+        "z_min": 150,
+        "z_max": 660
+      },
+      "max_velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 508
+      },
+      "visible": true,
+      "parent": "column",
+      "children": [
+        "x_axis_carriage"
+      ],
+      "rules": [
+        {
+          "rule_id": "ZAX_001",
+          "description": "Z-axis travel limited to 508mm (20in)",
+          "constraint_type": "position",
+          "min_value": 150,
+          "max_value": 660,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "ZAX_002",
+          "description": "Z-axis velocity limited to 508mm/min",
+          "constraint_type": "velocity",
+          "min_value": 0,
+          "max_value": 508,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "ZAX_003",
+          "description": "Z-axis must not crash into table",
+          "constraint_type": "safety",
+          "min_value": 160,
+          "max_value": 660,
+          "dependent_components": null
+        }
+      ]
+    },
+    "x_axis_carriage": {
+      "name": "X-Axis Carriage",
+      "type": "movable",
+      "position": {
+        "x": 0,
+        "y": -500,
+        "z": 400
+      },
+      "rotation": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 0
+      },
+      "travel_limits": {
+        "x_min": -406,
+        "x_max": 406,
+        "y_min": -500,
+        "y_max": -500,
+        "z_min": 400,
+        "z_max": 400
+      },
+      "max_velocity": {
+        "x": 406,
+        "y": 0,
+        "z": 0
+      },
+      "visible": true,
+      "parent": "z_axis_carriage",
+      "children": [
+        "spindle_head"
+      ],
+      "rules": [
+        {
+          "rule_id": "XAX_001",
+          "description": "X-axis travel limited to \u00b1406mm (\u00b116in)",
+          "constraint_type": "position",
+          "min_value": -406,
+          "max_value": 406,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "XAX_002",
+          "description": "X-axis velocity limited to 406mm/min",
+          "constraint_type": "velocity",
+          "min_value": 0,
+          "max_value": 406,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "XAX_003",
+          "description": "X-axis must maintain clearance from workpiece",
+          "constraint_type": "safety",
+          "min_value": -400,
+          "max_value": 400,
+          "dependent_components": null
+        }
+      ]
+    },
+    "spindle_head": {
+      "name": "Spindle Head",
+      "type": "spindle",
+      "position": {
+        "x": 0,
+        "y": -500,
+        "z": 350
+      },
+      "rotation": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 0
+      },
+      "travel_limits": null,
+      "max_velocity": null,
+      "visible": true,
+      "parent": "x_axis_carriage",
+      "children": [
+        "spindle",
+        "tool_holder"
+      ],
+      "rules": [
+        {
+          "rule_id": "SPH_001",
+          "description": "Spindle head must remain perpendicular to table",
+          "constraint_type": "position",
+          "min_value": 0,
+          "max_value": 0,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "SPH_002",
+          "description": "Spindle head cooling must maintain <60\u00b0C",
+          "constraint_type": "safety",
+          "min_value": 20,
+          "max_value": 60,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "SPH_003",
+          "description": "Spindle head vibration <10\u03bcm",
+          "constraint_type": "safety",
+          "min_value": 0,
+          "max_value": 10,
+          "dependent_components": null
+        }
+      ]
+    },
+    "spindle": {
+      "name": "Main Spindle",
+      "type": "spindle",
+      "position": {
+        "x": 0,
+        "y": -500,
+        "z": 300
+      },
+      "rotation": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 0
+      },
+      "travel_limits": null,
+      "max_velocity": null,
+      "visible": true,
+      "parent": "spindle_head",
+      "children": [
+        "tool_holder"
+      ],
+      "rules": [
+        {
+          "rule_id": "SPN_001",
+          "description": "Spindle speed limited to 8100 RPM",
+          "constraint_type": "velocity",
+          "min_value": 0,
+          "max_value": 8100,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "SPN_002",
+          "description": "Spindle torque limited to 250 Nm",
+          "constraint_type": "safety",
+          "min_value": 0,
+          "max_value": 250,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "SPN_003",
+          "description": "Spindle must stop before tool change",
+          "constraint_type": "safety",
+          "min_value": 0,
+          "max_value": 0,
+          "dependent_components": null
+        }
+      ]
+    },
+    "tool_holder": {
+      "name": "CAT40 Tool Holder",
+      "type": "tool",
+      "position": {
+        "x": 0,
+        "y": -500,
+        "z": 280
+      },
+      "rotation": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 0
+      },
+      "travel_limits": null,
+      "max_velocity": null,
+      "visible": true,
+      "parent": "spindle",
+      "children": [
+        "cutting_tool"
+      ],
+      "rules": [
+        {
+          "rule_id": "TLH_001",
+          "description": "Tool holder must be properly seated",
+          "constraint_type": "safety",
+          "min_value": 0,
+          "max_value": 1,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "TLH_002",
+          "description": "Tool holder torque must be 147 Nm",
+          "constraint_type": "safety",
+          "min_value": 147,
+          "max_value": 147,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "TLH_003",
+          "description": "Tool holder runout <0.005mm",
+          "constraint_type": "safety",
+          "min_value": 0,
+          "max_value": 0.005,
+          "dependent_components": null
+        }
+      ]
+    },
+    "cutting_tool": {
+      "name": "End Mill (Current Tool)",
+      "type": "tool",
+      "position": {
+        "x": 0,
+        "y": -500,
+        "z": 220
+      },
+      "rotation": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 0
+      },
+      "travel_limits": null,
+      "max_velocity": null,
+      "visible": true,
+      "parent": "tool_holder",
+      "children": [],
+      "rules": [
+        {
+          "rule_id": "CTL_001",
+          "description": "Tool length must be measured and compensated",
+          "constraint_type": "position",
+          "min_value": 0,
+          "max_value": 300,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "CTL_002",
+          "description": "Tool diameter must be compensated",
+          "constraint_type": "position",
+          "min_value": 0,
+          "max_value": 25,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "CTL_003",
+          "description": "Tool condition monitored for wear",
+          "constraint_type": "safety",
+          "min_value": 0,
+          "max_value": 1,
+          "dependent_components": null
+        }
+      ]
+    },
+    "workpiece": {
+      "name": "Workpiece",
+      "type": "structural",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 200
+      },
+      "rotation": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 0
+      },
+      "travel_limits": null,
+      "max_velocity": null,
+      "visible": true,
+      "parent": "table",
+      "children": [],
+      "rules": [
+        {
+          "rule_id": "WPO_001",
+          "description": "Workpiece must be properly secured",
+          "constraint_type": "safety",
+          "min_value": 0,
+          "max_value": 1,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "WPO_002",
+          "description": "Workpiece dimensions within work envelope",
+          "constraint_type": "position",
+          "min_value": -300,
+          "max_value": 300,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "WPO_003",
+          "description": "Workpiece material properties defined",
+          "constraint_type": "safety",
+          "min_value": 0,
+          "max_value": 1,
+          "dependent_components": null
+        }
+      ]
+    },
+    "vise": {
+      "name": "Machine Vise",
+      "type": "structural",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 175
+      },
+      "rotation": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 0
+      },
+      "travel_limits": null,
+      "max_velocity": null,
+      "visible": true,
+      "parent": "table",
+      "children": [],
+      "rules": [
+        {
+          "rule_id": "VSE_001",
+          "description": "Vise jaw pressure 1000-5000N",
+          "constraint_type": "safety",
+          "min_value": 1000,
+          "max_value": 5000,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "VSE_002",
+          "description": "Vise must be parallel to axis \u00b10.01mm",
+          "constraint_type": "position",
+          "min_value": -0.01,
+          "max_value": 0.01,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "VSE_003",
+          "description": "Vise opening limited to 150mm",
+          "constraint_type": "position",
+          "min_value": 0,
+          "max_value": 150,
+          "dependent_components": null
+        }
+      ]
+    },
+    "safety_door": {
+      "name": "Safety Door",
+      "type": "safety",
+      "position": {
+        "x": 500,
+        "y": 0,
+        "z": 400
+      },
+      "rotation": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 0
+      },
+      "travel_limits": null,
+      "max_velocity": null,
+      "visible": true,
+      "parent": "base",
+      "children": [],
+      "rules": [
+        {
+          "rule_id": "SFD_001",
+          "description": "Door must be closed during machining",
+          "constraint_type": "safety",
+          "min_value": 0,
+          "max_value": 0,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "SFD_002",
+          "description": "Door opening angle limited to 90\u00b0",
+          "constraint_type": "position",
+          "min_value": 0,
+          "max_value": 90,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "SFD_003",
+          "description": "Door interlock must be functional",
+          "constraint_type": "safety",
+          "min_value": 0,
+          "max_value": 1,
+          "dependent_components": null
+        }
+      ]
+    },
+    "coolant_system": {
+      "name": "Coolant System",
+      "type": "structural",
+      "position": {
+        "x": -400,
+        "y": -200,
+        "z": 100
+      },
+      "rotation": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 0
+      },
+      "travel_limits": null,
+      "max_velocity": null,
+      "visible": true,
+      "parent": "base",
+      "children": [],
+      "rules": [
+        {
+          "rule_id": "CLS_001",
+          "description": "Coolant pressure 1-7 bar",
+          "constraint_type": "safety",
+          "min_value": 1,
+          "max_value": 7,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "CLS_002",
+          "description": "Coolant temperature 20-30\u00b0C",
+          "constraint_type": "safety",
+          "min_value": 20,
+          "max_value": 30,
+          "dependent_components": null
+        },
+        {
+          "rule_id": "CLS_003",
+          "description": "Coolant level >20% tank capacity",
+          "constraint_type": "safety",
+          "min_value": 0.2,
+          "max_value": 1.0,
+          "dependent_components": null
+        }
+      ]
+    }
+  }
+}
